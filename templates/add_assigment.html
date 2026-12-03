@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompanyHub | New Assignment</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="form-page">
+
+    <aside class="sidebar">
+        <a class="brand" href="/dashboard">
+            <img class="brand-logo" src="{{ url_for('static', filename='images/CompanyHub-Logo.png') }}" alt="CompanyHub logo">
+        </a>
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <a href="/dashboard">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                </span>Dashboard
+            </a>
+            <a href="/employees">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3A4.5 4.5 0 0 1 15 18.5V20"></path><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14.2a4.5 4.5 0 0 1 4 4.5V20"></path></svg>
+                </span>Employees
+            </a>
+            <a href="/computers">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+                </span>Computers
+            </a>
+            <a class="active" href="/assignments" aria-current="page">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M7 7h13l-3-3M17 17H4l3 3"></path><path d="M20 7v3M4 17v-3"></path></svg>
+                </span>Assignments
+            </a>
+        </nav>
+        <div class="sidebar-footer">Employee &amp; Computer Management</div>
+    </aside>
+
+    <main class="container">
+
+        <div class="page-header">
+            <div class="page-heading">
+                <h2>New Assignment</h2>
+                <p>Assign a computer to an employee.</p>
+            </div>
+        </div>
+
+        <div class="form-container">
+
+            <form method="POST">
+
+                <label for="employee_id">Employee</label>
+
+                <select id="employee_id" name="employee_id" required>
+                    <option value="">Select employee</option>
+
+                    {% for employee in employees %}
+                    <option value="{{ employee.id }}">
+                        {{ employee.first_name }} {{ employee.last_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <label for="computer_id">Available Computer</label>
+
+                <select id="computer_id" name="computer_id" required>
+                    <option value="">Select computer</option>
+
+                    {% for computer in computers %}
+                    <option value="{{ computer.id }}">
+                        {{ computer.brand }} {{ computer.model }}
+                        ({{ computer.serial_number }})
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <label for="assigned_date">Assignment Date</label>
+                <input id="assigned_date" type="date" name="assigned_date" required>
+
+                <button type="submit">Save Assignment</button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
