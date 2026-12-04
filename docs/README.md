@@ -1,4 +1,4 @@
-
+# Watch te application demonstration: https://youtu.be/0smzGIMT6Gk
 # CompanyHub – Employee & Computer Management System
 
 CompanyHub is a web-based employee and computer management system developed using Python, Flask, and MySQL.
