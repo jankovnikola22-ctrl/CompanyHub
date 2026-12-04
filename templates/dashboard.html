@@ -45,59 +45,170 @@
             <div class="page-heading">
                 <span class="dashboard-eyebrow">Company overview</span>
                 <h2>Dashboard</h2>
-                <p>Company overview and statistics.</p>
+                <p>A clear snapshot of your people and equipment.</p>
             </div>
         </div>
 
-        <div class="dashboard-grid">
-
-            <div class="dashboard-card dashboard-card-employees">
-                <div class="dashboard-card-heading">
-                    <h3>Total Employees</h3>
-                    <span class="dashboard-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3A4.5 4.5 0 0 1 15 18.5V20"></path><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14.2a4.5 4.5 0 0 1 4 4.5V20"></path></svg>
-                    </span>
+        <section class="dashboard-section" aria-labelledby="metrics-title">
+            <div class="dashboard-section-heading">
+                <div>
+                    <h3 id="metrics-title">Company at a glance</h3>
+                    <p>Key workforce and inventory metrics</p>
                 </div>
-                <p class="counter" data-target="{{ total_employees }}">0</p>
-                <span class="dashboard-card-note">People in your directory</span>
             </div>
 
-            <div class="dashboard-card dashboard-card-computers">
-                <div class="dashboard-card-heading">
-                    <h3>Total Computers</h3>
-                    <span class="dashboard-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
-                    </span>
+            <div class="dashboard-grid">
+                <div class="dashboard-card dashboard-card-employees">
+                    <div class="dashboard-card-heading">
+                        <h3>Total Employees</h3>
+                        <span class="dashboard-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3A4.5 4.5 0 0 1 15 18.5V20"></path><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14.2a4.5 4.5 0 0 1 4 4.5V20"></path></svg>
+                        </span>
+                    </div>
+                    <p class="counter" data-target="{{ total_employees }}">0</p>
+                    <span class="dashboard-card-note">People in your directory</span>
                 </div>
-                <p class="counter" data-target="{{ total_computers }}">0</p>
-                <span class="dashboard-card-note">Devices in inventory</span>
+
+                <div class="dashboard-card dashboard-card-computers">
+                    <div class="dashboard-card-heading">
+                        <h3>Total Computers</h3>
+                        <span class="dashboard-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+                        </span>
+                    </div>
+                    <p class="counter" data-target="{{ total_computers }}">0</p>
+                    <span class="dashboard-card-note">Devices in inventory</span>
+                </div>
+
+                <div class="dashboard-card dashboard-card-available">
+                    <div class="dashboard-card-heading">
+                        <h3>Available Computers</h3>
+                        <span class="dashboard-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>
+                        </span>
+                    </div>
+                    <p class="counter" data-target="{{ available_computers }}">0</p>
+                    <span class="dashboard-card-note">Ready to be assigned</span>
+                </div>
+
+                <div class="dashboard-card dashboard-card-assigned">
+                    <div class="dashboard-card-heading">
+                        <h3>Assigned Computers</h3>
+                        <span class="dashboard-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M8 4h8l2 2v14H6V4h2Z"></path><path d="M9 10h6M9 14h6M9 18h3"></path></svg>
+                        </span>
+                    </div>
+                    <p class="counter" data-target="{{ assigned_computers }}">0</p>
+                    <span class="dashboard-card-note">Currently in use</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section dashboard-analytics" aria-label="Company analytics">
+            <div class="analytics-card">
+                <div class="analytics-header">
+                    <div>
+                        <h3>Employees by Department</h3>
+                        <p>Employee distribution across departments</p>
+                    </div>
+                </div>
+
+                <div class="analytics-chart">
+                    <canvas id="departmentChart"></canvas>
+                </div>
             </div>
 
-            <div class="dashboard-card dashboard-card-available">
-                <div class="dashboard-card-heading">
-                    <h3>Available Computers</h3>
-                    <span class="dashboard-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></svg>
+            <div class="analytics-card">
+                <div class="analytics-header">
+                    <div>
+                        <h3>Computer Status</h3>
+                        <p>Overview of computer availability</p>
+                    </div>
+                </div>
+
+                <div class="analytics-chart">
+                    <canvas id="computerChart"></canvas>
+                </div>
+
+                <div class="chart-legend">
+                    <span>
+                        <i class="legend-dot available-dot"></i>
+                        Available
+                    </span>
+
+                    <span>
+                        <i class="legend-dot assigned-dot"></i>
+                        Assigned
                     </span>
                 </div>
-                <p class="counter" data-target="{{ available_computers }}">0</p>
-                <span class="dashboard-card-note">Ready to be assigned</span>
             </div>
 
-            <div class="dashboard-card dashboard-card-assigned">
-                <div class="dashboard-card-heading">
-                    <h3>Assigned Computers</h3>
-                    <span class="dashboard-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M8 4h8l2 2v14H6V4h2Z"></path><path d="M9 10h6M9 14h6M9 18h3"></path></svg>
-                    </span>
-                </div>
-                <p class="counter" data-target="{{ assigned_computers }}">0</p>
-                <span class="dashboard-card-note">Currently in use</span>
-            </div>
-
-        </div>
-
+        </section>
     </main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const departmentData = {{ department_stats | tojson }};
+
+    new Chart(document.getElementById("departmentChart"), {
+        type: "bar",
+        data: {
+            labels: departmentData.map(item => item.name),
+            datasets: [{
+                label: "Employees",
+                data: departmentData.map(item => item.count),
+                backgroundColor: "#3978d4",
+                borderRadius: 6,
+                barThickness: 22
+            }]
+        },
+        options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("computerChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Available", "Assigned"],
+            datasets: [{
+                data: [
+                    {{ available_computers }},
+                    {{ assigned_computers }}
+                ],
+                backgroundColor: ["#20a779", "#3978d4"],
+                borderWidth: 0,
+                hoverOffset: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "72%",
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+</script>
+
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

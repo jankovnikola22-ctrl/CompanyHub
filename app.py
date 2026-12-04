@@ -295,14 +295,35 @@ def dashboard():
         text("SELECT COUNT(*) FROM computers WHERE status = 'Assigned'")
     ).scalar()
 
+    departments_result = db.session.execute(
+        text("""
+            SELECT
+                d.department_name,
+                COUNT(e.id) AS employee_count
+            FROM departments AS d
+            LEFT JOIN employees AS e
+                ON d.id = e.department_id
+            GROUP BY d.id, d.department_name
+            ORDER BY employee_count DESC
+        """)
+    )
+
+    department_stats = [
+        {
+            "name": row.department_name,
+            "count": row.employee_count
+        }
+        for row in departments_result.fetchall()
+    ]
+
     return render_template(
         "dashboard.html",
         total_employees=total_employees,
         total_computers=total_computers,
         available_computers=available_computers,
-        assigned_computers=assigned_computers
+        assigned_computers=assigned_computers,
+        department_stats=department_stats
     )
-
 
 @app.route("/computers")
 def computers():
