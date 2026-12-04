@@ -1,3 +1,4 @@
+/* Design tokens: shared colors, dimensions, radii, and shadows used throughout the application. */
 :root {
     color-scheme: light;
     --navy-950: #030711;
@@ -24,15 +25,18 @@
     --shadow-card: 0 2px 8px rgba(24, 34, 48, 0.035), 0 12px 30px rgba(24, 34, 48, 0.035);
 }
 
+/* Global reset: apply predictable box sizing to every page element. */
 * {
     box-sizing: border-box;
 }
 
+/* Document canvas: set the minimum viewport width and default page background. */
 html {
     min-width: 320px;
     background: var(--canvas);
 }
 
+/* Base page typography and layout: used by all dashboard, list, and form pages. */
 body {
     min-height: 100vh;
     margin: 0;
@@ -45,16 +49,19 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Shared control typography: keep buttons, inputs, and selects consistent with the body font. */
 button,
 input,
 select {
     font: inherit;
 }
 
+/* Default link color across navigation, tables, and page actions. */
 a {
     color: var(--blue-700);
 }
 
+/* Keyboard focus indicators: make links and interactive controls easier to navigate accessibly. */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -63,6 +70,7 @@ select:focus-visible {
     outline-offset: 2px;
 }
 
+/* Sidebar navigation: fixed desktop navigation and its shared brand area. */
 .sidebar {
     position: fixed;
     z-index: 20;
@@ -75,6 +83,7 @@ select:focus-visible {
     color: #fff;
 }
 
+/* Brand link and logo: display the CompanyHub image at the top of each page sidebar. */
 .brand {
     display: flex;
     align-items: center;
@@ -84,6 +93,7 @@ select:focus-visible {
     text-decoration: none;
 }
 
+/* Logo image sizing inside the shared sidebar brand link. */
 .brand-logo {
     display: block;
     width: 100%;
@@ -93,11 +103,13 @@ select:focus-visible {
     border-radius: 8px;
 }
 
+/* Sidebar navigation list: vertical arrangement of dashboard section links. */
 .sidebar-nav {
     display: grid;
     gap: 6px;
 }
 
+/* Sidebar links: shared spacing, text, and hover transition for all navigation items. */
 .sidebar-nav a {
     display: flex;
     min-height: 44px;
@@ -113,11 +125,13 @@ select:focus-visible {
     transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
+/* Sidebar link hover state used across every page. */
 .sidebar-nav a:hover {
     background: rgba(255, 255, 255, 0.07);
     color: #fff;
 }
 
+/* Active sidebar link: highlight the current Dashboard, Employees, Computers, or Assignments page. */
 .sidebar-nav a.active,
 .sidebar-nav a[aria-current="page"] {
     border-color: rgba(130, 170, 255, 0.16);
@@ -125,6 +139,7 @@ select:focus-visible {
     color: #fff;
 }
 
+/* Navigation icon containers and SVGs used beside sidebar link labels. */
 .nav-icon {
     display: grid;
     width: 20px;
@@ -134,11 +149,13 @@ select:focus-visible {
     color: #9eacc1;
 }
 
+/* Active navigation icon color for the currently selected page. */
 .sidebar-nav a.active .nav-icon,
 .sidebar-nav a[aria-current="page"] .nav-icon {
     color: #91b4ff;
 }
 
+/* Stroke styling for the inline SVG navigation icons. */
 .nav-icon svg {
     width: 18px;
     height: 18px;
@@ -149,6 +166,7 @@ select:focus-visible {
     stroke-width: 1.7;
 }
 
+/* Sidebar footer text at the bottom of the desktop navigation. */
 .sidebar-footer {
     margin-top: auto;
     padding: 16px 10px 0;
@@ -157,6 +175,7 @@ select:focus-visible {
     font-size: 11px;
 }
 
+/* Main content container: shared page width and spacing for all application views. */
 .container {
     width: 100%;
     max-width: 1480px;
@@ -164,6 +183,7 @@ select:focus-visible {
     padding: 40px 44px 56px;
 }
 
+/* Page header layout: align the title block and optional search or action controls. */
 .page-header,
 .page-title {
     display: flex;
@@ -174,10 +194,12 @@ select:focus-visible {
     margin: 0 0 26px;
 }
 
+/* Page heading wrapper used to group title and description text. */
 .page-heading {
     min-width: 0;
 }
 
+/* Page title typography for dashboard, list, and form page headings. */
 .page-header h1,
 .page-header h2,
 .page-title h1,
@@ -190,6 +212,7 @@ select:focus-visible {
     line-height: 1.2;
 }
 
+/* Supporting description text below page titles. */
 .page-header p,
 .page-title p {
     margin: 7px 0 0;
@@ -197,6 +220,7 @@ select:focus-visible {
     font-size: 13px;
 }
 
+/* Search, filter, and primary-action groups in Employees, Computers, and Assignments headers. */
 .page-actions {
     display: flex;
     align-items: center;
@@ -205,12 +229,14 @@ select:focus-visible {
     flex-wrap: wrap;
 }
 
+/* Dashboard-only title divider and spacing above the summary metrics. */
 .dashboard-page .page-header {
     padding-bottom: 22px;
     border-bottom: 1px solid var(--line);
     margin-bottom: 28px;
 }
 
+/* Small dashboard eyebrow label displayed above the Dashboard title. */
 .dashboard-eyebrow {
     display: block;
     margin-bottom: 7px;
@@ -221,12 +247,14 @@ select:focus-visible {
     text-transform: uppercase;
 }
 
+/* Dashboard metric cards: responsive grid for employee and computer totals. */
 .dashboard-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
 }
 
+/* Shared dashboard statistic card surface, spacing, border, and hover treatment. */
 .dashboard-card {
     position: relative;
     min-height: 174px;
@@ -240,6 +268,7 @@ select:focus-visible {
     transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
+/* Metric-specific accent colors for employees, total computers, available, and assigned devices. */
 .dashboard-card-employees {
     border-top-color: #426ed0;
 }
@@ -256,11 +285,13 @@ select:focus-visible {
     border-top-color: #b57a26;
 }
 
+/* Dashboard metric card hover feedback. */
 .dashboard-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(24, 34, 48, 0.08);
 }
 
+/* Align each metric label with its category icon. */
 .dashboard-card-heading {
     display: flex;
     align-items: flex-start;
@@ -268,6 +299,7 @@ select:focus-visible {
     gap: 10px;
 }
 
+/* Metric labels shown inside the four dashboard statistic cards. */
 .dashboard-card h3 {
     margin: 4px 0 0;
     color: var(--ink-500);
@@ -277,6 +309,7 @@ select:focus-visible {
     text-transform: uppercase;
 }
 
+/* Icon tile and SVG styling for each dashboard metric. */
 .dashboard-icon {
     display: grid;
     width: 36px;
@@ -288,6 +321,7 @@ select:focus-visible {
     color: #426ed0;
 }
 
+/* Individual dashboard metric icon colors matching their card categories. */
 .dashboard-card-computers .dashboard-icon {
     background: #edf2f6;
     color: #5b7f9e;
@@ -303,6 +337,7 @@ select:focus-visible {
     color: #a96817;
 }
 
+/* Stroke appearance for inline metric SVG icons. */
 .dashboard-icon svg {
     width: 19px;
     height: 19px;
@@ -313,6 +348,7 @@ select:focus-visible {
     stroke-width: 1.7;
 }
 
+/* Large numeric values shown in the dashboard metric cards. */
 .dashboard-card p {
     margin: 12px 0 0;
     color: var(--ink-900);
@@ -322,6 +358,7 @@ select:focus-visible {
     line-height: 1;
 }
 
+/* Supporting captions below dashboard metric values. */
 .dashboard-card-note {
     display: block;
     margin-top: 10px;
@@ -330,10 +367,12 @@ select:focus-visible {
     font-weight: 500;
 }
 
+/* Dashboard section spacing and heading: separates metrics from the analytics area. */
 .dashboard-section {
     margin-top: 30px;
 }
 
+/* Heading layout for named dashboard sections. */
 .dashboard-section-heading {
     display: flex;
     align-items: flex-end;
@@ -341,6 +380,7 @@ select:focus-visible {
     margin-bottom: 14px;
 }
 
+/* Dashboard section title and supporting text typography. */
 .dashboard-section-heading h3 {
     margin: 0;
     color: var(--ink-900);
@@ -349,12 +389,14 @@ select:focus-visible {
     letter-spacing: -0.02em;
 }
 
+/* Dashboard section description text. */
 .dashboard-section-heading p {
     margin: 4px 0 0;
     color: var(--ink-500);
     font-size: 12px;
 }
 
+/* Dashboard analytics layout: place department and computer charts side by side. */
 .dashboard-analytics {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
@@ -362,6 +404,7 @@ select:focus-visible {
     gap: 18px;
 }
 
+/* Analytics chart cards used for department distribution and computer status. */
 .analytics-card {
     min-width: 0;
     padding: 22px;
@@ -371,6 +414,7 @@ select:focus-visible {
     box-shadow: var(--shadow-card);
 }
 
+/* Chart card heading layout and spacing. */
 .analytics-header {
     display: flex;
     align-items: flex-start;
@@ -379,6 +423,7 @@ select:focus-visible {
     margin-bottom: 14px;
 }
 
+/* Chart titles and descriptions inside analytics cards. */
 .analytics-header h3 {
     margin: 0;
     color: var(--ink-900);
@@ -387,18 +432,21 @@ select:focus-visible {
     letter-spacing: -0.015em;
 }
 
+/* Supporting text below chart titles. */
 .analytics-header p {
     margin: 5px 0 0;
     color: var(--ink-500);
     font-size: 11px;
 }
 
+/* Chart canvas area: provides a responsive drawing region for Chart.js. */
 .analytics-chart {
     position: relative;
     width: 100%;
     height: 280px;
 }
 
+/* Legend layout for available and assigned computer chart segments. */
 .chart-legend {
     display: flex;
     align-items: center;
@@ -407,6 +455,7 @@ select:focus-visible {
     padding-top: 10px;
 }
 
+/* Legend labels and their circular color markers. */
 .chart-legend span {
     display: inline-flex;
     align-items: center;
@@ -416,6 +465,7 @@ select:focus-visible {
     font-weight: 600;
 }
 
+/* Base legend marker shape used for computer status categories. */
 .legend-dot {
     display: inline-block;
     width: 8px;
@@ -423,14 +473,17 @@ select:focus-visible {
     border-radius: 50%;
 }
 
+/* Available computer marker color in the status chart legend. */
 .available-dot {
     background: #20a779;
 }
 
+/* Assigned computer marker color in the status chart legend. */
 .assigned-dot {
     background: #3978d4;
 }
 
+/* Table surface: shared scrollable card container for Employees, Computers, and Assignments. */
 .table-container {
     width: 100%;
     overflow-x: auto;
@@ -440,6 +493,7 @@ select:focus-visible {
     box-shadow: var(--shadow-card);
 }
 
+/* Base table sizing and alignment for all management lists. */
 table {
     width: 100%;
     border-collapse: separate;
@@ -447,6 +501,7 @@ table {
     text-align: left;
 }
 
+/* Table column headings used across employee, computer, and assignment tables. */
 thead th {
     padding: 14px 18px;
     border-bottom: 1px solid var(--line);
@@ -459,6 +514,7 @@ thead th {
     white-space: nowrap;
 }
 
+/* Table row cells: consistent padding, color, and vertical alignment. */
 tbody td {
     padding: 15px 18px;
     border-bottom: 1px solid #edf0f5;
@@ -467,10 +523,12 @@ tbody td {
     vertical-align: middle;
 }
 
+/* Remove the trailing divider from the final table row. */
 tbody tr:last-child td {
     border-bottom: 0;
 }
 
+/* Table row hover transition and highlighted state. */
 tbody tr {
     transition: background-color 130ms ease;
 }
@@ -479,12 +537,14 @@ tbody tr:hover {
     background: #f8faff;
 }
 
+/* Empty-result table message alignment for filtered lists and assignment history. */
 td[colspan] {
     padding: 32px 18px;
     color: var(--ink-500);
     text-align: center;
 }
 
+/* Employee and computer row action groups, including edit and delete controls. */
 .table-actions {
     display: flex;
     align-items: center;
@@ -492,12 +552,14 @@ td[colspan] {
     white-space: nowrap;
 }
 
+/* Keep forms inside table action groups inline with adjacent actions. */
 .table-actions form,
 td form {
     display: inline-flex;
     margin: 0;
 }
 
+/* Edit links in management table action cells. */
 .table-actions a,
 td > a {
     color: var(--blue-700);
@@ -506,12 +568,14 @@ td > a {
     text-decoration: none;
 }
 
+/* Edit link hover feedback in table rows. */
 .table-actions a:hover,
 td > a:hover {
     color: var(--navy-950);
     text-decoration: underline;
 }
 
+/* Search and status-filter form layouts on management list pages. */
 .search-form,
 .filter-form {
     display: flex;
@@ -520,6 +584,7 @@ td > a:hover {
     margin: 0;
 }
 
+/* Clear-search link styled as a secondary control on Employees and Computers pages. */
 .quiet-link {
     display: inline-flex;
     min-height: 40px;
@@ -535,12 +600,14 @@ td > a:hover {
     white-space: nowrap;
 }
 
+/* Clear-search hover state. */
 .quiet-link:hover {
     border-color: #cbd6e4;
     background: #f8fafd;
     color: var(--blue-700);
 }
 
+/* Visually hidden search labels retained for accessible form naming. */
 .search-form label {
     position: absolute;
     width: 1px;
@@ -552,6 +619,7 @@ td > a:hover {
     clip-path: inset(50%);
 }
 
+/* Shared input and select appearance used by searches, filters, and data-entry forms. */
 input,
 select {
     min-height: 40px;
@@ -564,15 +632,18 @@ select {
     transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
+/* Placeholder text color for search and text-entry fields. */
 input::placeholder {
     color: #9aa5b4;
 }
 
+/* Hover border feedback for input and select controls. */
 input:hover,
 select:hover {
     border-color: #b8c5d6;
 }
 
+/* Focus border and ring for all input and select controls. */
 input:focus,
 select:focus {
     border-color: var(--blue-600);
@@ -580,10 +651,12 @@ select:focus {
     outline: 0;
 }
 
+/* Search field width in the Employees and Computers page headers. */
 .search-form input {
     width: min(300px, 34vw);
 }
 
+/* Status filter label typography on the Assignments page. */
 .filter-form label {
     color: var(--ink-500);
     font-size: 12px;
@@ -591,6 +664,7 @@ select:focus {
     white-space: nowrap;
 }
 
+/* Primary button styling shared by search, filter, form, return, and add actions. */
 button,
 .button,
 .add-button {
@@ -612,6 +686,7 @@ button,
     transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
 }
 
+/* Primary button and add-link hover feedback. */
 button:hover,
 .button:hover,
 .add-button:hover {
@@ -621,34 +696,40 @@ button:hover,
     transform: translateY(-1px);
 }
 
+/* Pressed state for primary buttons and add links. */
 button:active,
 .button:active,
 .add-button:active {
     transform: translateY(0);
 }
 
+/* Add-record action links on Employees, Computers, and Assignments pages. */
 .add-button {
     min-height: 40px;
     white-space: nowrap;
 }
 
+/* Search and filter submit buttons align with their adjacent controls. */
 .search-form button,
 .filter-form button {
     min-height: 40px;
 }
 
+/* Compact action buttons inside employee, computer, and assignment rows. */
 .table-actions button,
 td form button {
     min-height: 31px;
     padding: 6px 10px;
 }
 
+/* Secondary destructive button style for delete actions in management tables. */
 .delete-button {
     border-color: #f2c9ce;
     background: #fff;
     color: var(--red-700);
 }
 
+/* Delete button hover state. */
 .delete-button:hover {
     border-color: #e9aeb6;
     background: var(--red-100);
@@ -656,6 +737,7 @@ td form button {
     box-shadow: none;
 }
 
+/* Form card surface used by add and edit pages for employees, computers, and assignments. */
 .form-container {
     width: 100%;
     max-width: 720px;
@@ -666,11 +748,13 @@ td form button {
     box-shadow: var(--shadow-card);
 }
 
+/* Vertical form field layout inside data-entry cards. */
 .form-container form {
     display: grid;
     gap: 9px;
 }
 
+/* Form labels for employee, computer, and assignment fields. */
 .form-container label {
     margin-top: 8px;
     color: var(--ink-700);
@@ -678,12 +762,14 @@ td form button {
     font-weight: 650;
 }
 
+/* Full-width text, date, and dropdown controls within forms. */
 .form-container input,
 .form-container select {
     width: 100%;
     min-height: 43px;
 }
 
+/* Form submit button spacing and sizing. */
 .form-container button {
     width: fit-content;
     min-width: 130px;
@@ -691,6 +777,7 @@ td form button {
     min-height: 42px;
 }
 
+/* Inline validation message shown above add forms when duplicate values are submitted. */
 .form-error {
     margin: 0 0 18px;
     padding: 11px 14px;
@@ -702,6 +789,7 @@ td form button {
     font-weight: 600;
 }
 
+/* Base status badge used in computer inventory and assignment history tables. */
 .status-badge {
     display: inline-flex;
     min-height: 24px;
@@ -715,26 +803,31 @@ td form button {
     white-space: nowrap;
 }
 
+/* Status badge colors for available computers and active assignments. */
 .status-available,
 .status-active {
     background: var(--green-100);
     color: var(--green-700);
 }
 
+/* Status badge color for assigned computers. */
 .status-assigned {
     background: var(--blue-100);
     color: var(--blue-700);
 }
 
+/* Status badge color for returned assignments. */
 .status-returned {
     background: var(--amber-100);
     color: var(--amber-700);
 }
 
+/* Form page title spacing for add and edit views. */
 .form-page .page-header {
     margin-bottom: 22px;
 }
 
+/* Responsive layout: medium screens reduce dashboard metric columns and adjust content spacing. */
 @media (max-width: 1100px) {
     .container {
         padding: 34px 30px 48px;
@@ -758,12 +851,14 @@ td form button {
     }
 }
 
+/* Responsive dashboard analytics: stack chart cards on narrower tablet screens. */
 @media (max-width: 900px) {
     .dashboard-analytics {
         grid-template-columns: 1fr;
     }
 }
 
+/* Responsive layout: tablet and mobile navigation, content, tables, charts, and forms. */
 @media (max-width: 760px) {
     body {
         padding-left: 0;
@@ -853,6 +948,7 @@ td form button {
     }
 }
 
+/* Responsive layout: compact phone spacing and single-column dashboard metrics. */
 @media (max-width: 480px) {
     .sidebar {
         padding: 12px 12px 10px;
@@ -906,6 +1002,7 @@ td form button {
     }
 }
 
+/* Accessibility preference: reduce transitions for users who request reduced motion. */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

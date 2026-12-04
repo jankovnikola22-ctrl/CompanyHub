@@ -127,6 +127,7 @@ The project is under active development. New features and improvements will be a
 **Nikola Jankov**
 
 GitHub: [jankovnikola22-ctrl](https://github.com/jankovnikola22-ctrl)
+Watch te application demonstration: https://youtu.be/0smzGIMT6Gk
 
 
 
